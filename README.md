@@ -35,15 +35,18 @@ This repository now has a plugin-first layout. The Claude plugin lives at the re
 - [`skills/jhins-trip-planner/references/safety-and-emergency.md`](./skills/jhins-trip-planner/references/safety-and-emergency.md): safety and emergency rules — destination-specific emergency numbers, medical access, consular support, insurance claim path, theft / loss response, and destination-specific risk notes
 - [`skills/jhins-trip-planner/references/budget.md`](./skills/jhins-trip-planner/references/budget.md): budget rules — category split by region band, hidden costs, refundable-vs-non decision triggers, FX / payment timing
 - [`skills/jhins-trip-planner/references/attractions.md`](./skills/jhins-trip-planner/references/attractions.md): attraction rules — booking lead times, capacity and timed entry, last admission, seasonal closure, anchor density per day
+- [`skills/jhins-trip-planner/references/final-check.md`](./skills/jhins-trip-planner/references/final-check.md): on-trigger self-contained 20-point final verification checklist (loaded once right before finalizing output)
 - [`skills/jhins-trip-planner/assets/trip-data.schema.md`](./skills/jhins-trip-planner/assets/trip-data.schema.md): field list for the `trip` object every HTML deliverable embeds
+- [`skills/jhins-trip-planner/assets/template.html`](./skills/jhins-trip-planner/assets/template.html): zero-dependency, responsive single-file HTML renderer that reads `#trip-data` JSON directly (with Leaflet map + interactive `backups[]` preview)
 - [`skills/jhins-trip-planner/assets/validate.js`](./skills/jhins-trip-planner/assets/validate.js): zero-dependency validator for that object (`node validate.js <trip.json | page.html>`, `--selftest`, `--gcj02-to-wgs84`)
+- [`skills/jhins-trip-planner/agents/openai.yaml`](./skills/jhins-trip-planner/agents/openai.yaml): OpenAI/Codex-facing metadata bundled inside the skill package
 - [`skills/jhins-trip-planner/references/deep/`](./skills/jhins-trip-planner/references/deep/): opt-in deep references (extended tables + examples for `budget` / `dining-rules` / `intake` / `safety-and-emergency` / `trip-prep`). LLM reads only when a main reference's pointer crosses a depth trigger.
-- [`skills/jhins-trip-planner/references/provenance.md`](./skills/jhins-trip-planner/references/provenance.md): reverse index — which test-prompts.json case covers which rule heading _(metadata: reverse test-coverage index, not a rule reference)_
-- [`scripts/check-provenance.sh`](./scripts/check-provenance.sh): validates every `rule_refs` anchor in `test-prompts.json` resolves to a real heading
-- [`scripts/check-version.sh`](./scripts/check-version.sh): `VERSION` must match `SKILL.md` / `plugin.json` / `marketplace.json`
-- [`scripts/check-size.sh`](./scripts/check-size.sh): `SKILL.md` and reference files must stay under the rule-fatigue thresholds
-- [`scripts/check-all.sh`](./scripts/check-all.sh): aggregator — runs all four checks above in one command
-- [`agents/openai.yaml`](./agents/openai.yaml): optional OpenAI/Codex-facing metadata
+- [`evals/jhins-trip-planner/`](./evals/jhins-trip-planner/): evaluation suite decoupled from the runtime skill package — `test-prompts.json` (41 regression cases), `trigger-eval.json` (20 trigger-accuracy queries), `smoke-eval.json` (6-case low-cost release smoke pack), and auto-generated [`provenance.md`](./evals/jhins-trip-planner/provenance.md)
+- [`scripts/gen-provenance.js`](./scripts/gen-provenance.js): deterministically generates `evals/*/provenance.md` from `test-prompts.json` (`--check` detects drift)
+- [`scripts/check-provenance.sh`](./scripts/check-provenance.sh): validates every `rule_refs` anchor in `test-prompts.json` resolves to a real heading and verifies `provenance.md` is in sync
+- [`scripts/check-version.sh`](./scripts/check-version.sh): `VERSION` must match `SKILL.md` (body + frontmatter) / `plugin.json` / `marketplace.json`
+- [`scripts/check-size.sh`](./scripts/check-size.sh): `SKILL.md` and reference files must stay under line, byte, and line-density budgets
+- [`scripts/check-all.sh`](./scripts/check-all.sh): aggregator — runs links, provenance, version, size, JSON syntax, and `validate.js` (`--selftest` + `template.html`) in one command (wired into [`.github/workflows/ci.yml`](./.github/workflows/ci.yml))
 
 ## Claude Code: install from marketplace
 

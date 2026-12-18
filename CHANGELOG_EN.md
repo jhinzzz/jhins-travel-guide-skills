@@ -8,6 +8,24 @@ Version numbers follow the spirit of semver:
 - `0.x.0` — new coverage area or structural refactor
 - `0.x.y` — small patch, no user-visible behavior change
 
+## [0.22.0] — 2026-12-18
+
+Architecture, portability, context-efficiency, and CI engineering upgrade across the skill package, validator, HTML deliverable pipeline, and evaluation suite.
+
+### Added
+- **`skills/jhins-trip-planner/references/final-check.md`** — extracted the 20 self-contained Final Check assertions from `SKILL.md` into an on-trigger reference read once right before output finalization.
+- **`skills/jhins-trip-planner/assets/template.html`** — zero-dependency, responsive single-file HTML shell that renders directly from `<script id="trip-data">` JSON (with Leaflet map and interactive `backups[]` swap preview), eliminating prose-vs-data drift.
+- **`evals/jhins-trip-planner/`** — decoupled evaluation assets from the runtime skill package: sorted `test-prompts.json` (added Case 40 covering `travel-mode.md` and Case 41 covering intake hygiene + `final-check.md`, achieving 100% reference-file coverage), 20-query `trigger-eval.json`, 6-case `smoke-eval.json`, and auto-generated `provenance.md`.
+- **`scripts/gen-provenance.js`** — deterministic provenance generator with `--check` drift detection.
+- **`.github/workflows/ci.yml`** — GitHub Actions workflow running `scripts/check-all.sh` on every push and pull request.
+
+### Changed
+- **`SKILL.md` slimming & portability** — reduced from 218 lines / 26.3 KB to 170 lines / 17.8 KB (-32%): inlined the 4-line citation format so `travel-sources.md` moves completely to `On trigger`; split `intake.md` into `§§0–4` (Always) and `§§5–10` (On trigger); removed broken `../../` links escaping the skill directory; dropped generic trigger word `planner`, added negative scope boundary and `compatibility` / `metadata` frontmatter; removed redundant `Non-Goals`; standardized `<skill-dir>/assets/validate.js` invocation.
+- **Intake hygiene & cross-file alignment** — closed `FUTURE.md §11` intake gaps (origin city, ambiguous budget default+disclose, bare-month >7-day window, `planning-only` hotel scope, collapsed `room style` into `hardware preference`); aligned `lead anchor` vs daily stop count wording; aligned `travel-sources.md §Non-Goals` with Tier A/B verification; removed legacy router `weather-and-output.md §3`.
+- **Codex packaging fix** — moved `agents/openai.yaml` into `skills/jhins-trip-planner/agents/openai.yaml` and updated `default_prompt` to match defaults-first intake.
+- **`assets/validate.js` expanded** — added mechanical checks for `budget` presence & >15% overage warning, `signature` specialty ≥2 sources, `operatingStatus.verified === false`, >90-day staleness warnings, partial phone-number ban regex in `safety`, `days[]` date bounds, and `backups[]` shape (20 selftest assertions).
+- **Hygiene scripts hardened** — `check-size.sh` enforces line, byte, and single-line density budgets; `check-links.sh` blocks links escaping skill boundaries and checks `agents/openai.yaml`; `check-version.sh` validates frontmatter `metadata.version`; `check-provenance.sh` verifies zero provenance drift; `check-all.sh` runs JSON validation plus `validate.js --selftest` and `template.html`.
+
 ## [0.21.0] — 2026-07-27
 
 HTML deliverables carry their own structured data, so editing an itinerary no longer means re-researching it.

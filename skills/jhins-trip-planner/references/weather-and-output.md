@@ -40,18 +40,10 @@ Every HTML deliverable carries its own data. Embed the whole plan as one block i
 <script id="trip-data" type="application/json">{ ...the trip object... }</script>
 ```
 
-Shape and field list: [assets/trip-data.schema.md](../assets/trip-data.schema.md).
+Shape and field list: [assets/trip-data.schema.md](../assets/trip-data.schema.md). For standalone HTML pages, prefer injecting the validated `trip` JSON into a copy of [assets/template.html](../assets/template.html) so the rendered view and `<script id="trip-data">` share a single source of truth without drift (custom styling can override CSS or be delegated to a design skill while keeping `#trip-data` intact).
 
 **Rule** — a later edit request ("swap day 3's dinner", "cut the budget 20%") parses this block, mutates it, and re-renders the affected sections. Do not re-research what the block already holds; re-verify only what the edit actually touches (a new restaurant needs its own operating-status check per [dining-rules.md](dining-rules.md) §2). Without the embed, every edit costs a second full research pass and the prose drifts from the data behind it.
 
-Run `node assets/validate.js <file.html>` before handing the file over — it catches unsourced prices, a missing return leg, colliding coordinates, and the other mechanical omissions. Visual design is out of scope here; delegate aesthetics to a design skill.
+Run `node <skill-dir>/assets/validate.js <file.html>` (where `<skill-dir>` is the directory containing `SKILL.md`, e.g., `${CLAUDE_PLUGIN_ROOT}/skills/jhins-trip-planner`) before handing the file over — it catches unsourced prices, a missing return leg, missing budget, colliding coordinates, partial phone numbers, and other mechanical omissions. Visual design is out of scope here; delegate bespoke aesthetics to a design skill.
 
-**Map** — when the plan has coordinates, render one Leaflet map from a CDN (`unpkg.com/leaflet`), markers built from `days[].slots[].coord` in itinerary order, day-coloured. Coordinates are WGS-84 only; OSM tiles shift GCJ-02 points a few hundred metres. No map when no coordinates were verified — an invented marker is worse than no map.
-
-## 3. Downstream Pointers
-
-- **Transportation** — see [transportation.md](transportation.md) for all transport rules: booking windows, arrival times, pricing, transfers, return-trip planning, output format.
-- **Hotels** — see [hotel-selection.md](hotel-selection.md) for hotel tiering, evidence, and output rules.
-- **Dining** — see [dining-rules.md](dining-rules.md) for cuisine-diversity matrix, operating-status verification, target-date calendar checks, district / address consistency, meal × cuisine × area intake, reservation channels and lead times, peak-period pre-trip recheck, and swap-cascade rules.
-- **Local specialties** — see [local-specialties.md](local-specialties.md) for souvenir and specialty selection criteria, tiering, and output format.
-- **Research sources** — see [travel-sources.md](travel-sources.md) for the canonical list of travel information sources, cross-referencing rules, and citation format. All factual claims must be traceable to sources listed there.
+**Map** — when the plan has coordinates, render one Leaflet map from a CDN (`unpkg.com/leaflet`), markers built from `days[].slots[].coord` in itinerary order, day-coloured (`assets/template.html` wires this automatically). Coordinates are WGS-84 only; OSM tiles shift GCJ-02 points a few hundred metres. No map when no coordinates were verified — an invented marker is worse than no map.

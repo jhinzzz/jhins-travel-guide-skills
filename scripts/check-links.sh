@@ -140,9 +140,11 @@ check_skill() {
   local all_md_files
   all_md_files=$(find "$skill_dir" -maxdepth 3 -name '*.md' -type f)
 
-  # --- Check 1: every linked .md file exists ---
+  # --- Check 1: every linked local file (.md / .html / .js) exists and stays inside the skill package ---
+  local abs_skill_dir
+  abs_skill_dir=$(cd "$skill_dir" && pwd)
   for f in $all_md_files; do
-    grep -oE '\[[^]]+\]\(([a-zA-Z0-9_./-]+\.md(#[a-zA-Z0-9_-]+)?)\)' "$f" 2>/dev/null \
+    grep -oE '\[[^]]+\]\(([a-zA-Z0-9_./-]+\.(md|html|js)(#[a-zA-Z0-9_-]+)?)\)' "$f" 2>/dev/null \
       | sed -E 's/^\[[^]]+\]\(//; s/\)$//' \
       | while IFS= read -r target; do
           local target_file="${target%%#*}"
@@ -150,6 +152,13 @@ check_skill() {
           src_dir=$(dirname "$f")
           if ! [ -f "$src_dir/$target_file" ]; then
             die "$(basename "$f") → missing file: $target_file"
+          else
+            local resolved
+            resolved=$(cd "$src_dir" && cd "$(dirname "$target_file")" && pwd)/$(basename "$target_file")
+            case "$resolved" in
+              "$abs_skill_dir"/*) ;;
+              *) die "$(basename "$f") → link escapes skill directory (breaks standalone installs): $target_file" ;;
+            esac
           fi
         done
   done
@@ -196,6 +205,11 @@ check_skill() {
         warn "$(basename "$skill_dir")/references/$ref_name is not linked from SKILL.md"
       fi
     done
+  fi
+
+  # --- Check 4: Codex agent metadata lives inside the skill package ---
+  if [ ! -f "$skill_dir/agents/openai.yaml" ]; then
+    warn "$(basename "$skill_dir")/agents/openai.yaml missing (Codex installer will not receive UI metadata)"
   fi
 }
 

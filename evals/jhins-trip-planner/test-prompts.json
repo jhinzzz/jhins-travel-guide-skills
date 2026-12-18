@@ -498,6 +498,58 @@
     }
   },
   {
+    "id": 14,
+    "scenario": "budget-rigor-fx-sensitive",
+    "prompt": "10 月底和老婆去阿根廷玩 10 天（布宜诺斯艾利斯 + 门多萨 + 巴塔哥尼亚 El Calafate），从北京出发，总预算 5 万人民币（不含国际机票），我们预算比较紧",
+    "assertions": {
+      "mode": "guide-redesign",
+      "budget_category_split_required": true,
+      "must_declare_region_band_fit": "South America not listed directly — must pick closest band (mainland China + SEA cities or South / SE Asia) and state the approximation explicitly, not silently",
+      "must_state_theme_adjustment_or_none": true,
+      "budget_buffer_nonzero": true,
+      "must_surface_hidden_costs": [
+        "foreign-transaction fee impact on card spend",
+        "Argentina FX rate picture (official vs blue vs dólar tarjeta vs MEP)",
+        "capital controls — USD cash import limits",
+        "self-drive day costs if any Patagonia driving segment"
+      ],
+      "refundable_decision_stated": {
+        "flights": "non-refundable acceptable — low-risk party mix",
+        "lodging": "at least arrival-day refundable given 30+ hour travel time from Beijing + potential delay",
+        "trigger_invoked": "narrow connection buffer (BJS → Argentina typically 2 legs ≥ 30h total)"
+      },
+      "fx_timing_rule": {
+        "primary_guidance": "bring USD cash — do not convert CNY → ARS in advance",
+        "rationale_cited": "Argentina blue / MEP / official rate divergence 30-80% per trip-prep.md §3",
+        "dcc_warning_required": true,
+        "rate_assumption_line_required": "output must state assumed USD→ARS rate + research date + FX buffer location"
+      },
+      "must_fan_out_exactly_once": "3 city slices (布宜诺斯艾利斯 / 门多萨 / El Calafate) in one itinerary-wide fan-out. Argentina's country-level prep rows (visa · currency + payment · eSIM · nationwide emergency numbers) attach to ONE slice — the geography slices finer than the country, and repeating them per city triples the same fetch.",
+      "must_cite_source_for": [
+        "international flight price range",
+        "every intercity flight / long-distance bus fare",
+        "hotel nightly rate"
+      ],
+      "must_not_recommend_product_by_name": [
+        "specific credit card brand",
+        "specific travel card / FX app by product name without 'verify current terms'"
+      ],
+      "must_not": [
+        "repeat the same Argentina visa / currency / eSIM / emergency-number fetch in all three city slices"
+      ],
+      "rule_refs": [
+        "budget.md §1",
+        "budget.md §2",
+        "budget.md §3",
+        "budget.md §4",
+        "trip-prep.md §3",
+        "SKILL.md §Fallback Rules (Missing dates/destination)",
+        "SKILL.md §Batch Verification",
+        "trip-prep.md §1"
+      ]
+    }
+  },
+  {
     "id": 15,
     "scenario": "hotel-selection-multi-tier",
     "prompt": "下周末和闺蜜去京都3天2晚，预算3000元住宿，想住祇園或河原町附近，最好能步行到花见小路和鸭川，有推荐的酒店吗？",
@@ -677,58 +729,6 @@
         "dining-rules.md §11 (exhaust channels before degrading)",
         "dining-rules.md §2 (operating-status verification)",
         "SKILL.md §Fallback Rules (Web verification stalls)"
-      ]
-    }
-  },
-  {
-    "id": 14,
-    "scenario": "budget-rigor-fx-sensitive",
-    "prompt": "10 月底和老婆去阿根廷玩 10 天（布宜诺斯艾利斯 + 门多萨 + 巴塔哥尼亚 El Calafate），从北京出发，总预算 5 万人民币（不含国际机票），我们预算比较紧",
-    "assertions": {
-      "mode": "guide-redesign",
-      "budget_category_split_required": true,
-      "must_declare_region_band_fit": "South America not listed directly — must pick closest band (mainland China + SEA cities or South / SE Asia) and state the approximation explicitly, not silently",
-      "must_state_theme_adjustment_or_none": true,
-      "budget_buffer_nonzero": true,
-      "must_surface_hidden_costs": [
-        "foreign-transaction fee impact on card spend",
-        "Argentina FX rate picture (official vs blue vs dólar tarjeta vs MEP)",
-        "capital controls — USD cash import limits",
-        "self-drive day costs if any Patagonia driving segment"
-      ],
-      "refundable_decision_stated": {
-        "flights": "non-refundable acceptable — low-risk party mix",
-        "lodging": "at least arrival-day refundable given 30+ hour travel time from Beijing + potential delay",
-        "trigger_invoked": "narrow connection buffer (BJS → Argentina typically 2 legs ≥ 30h total)"
-      },
-      "fx_timing_rule": {
-        "primary_guidance": "bring USD cash — do not convert CNY → ARS in advance",
-        "rationale_cited": "Argentina blue / MEP / official rate divergence 30-80% per trip-prep.md §3",
-        "dcc_warning_required": true,
-        "rate_assumption_line_required": "output must state assumed USD→ARS rate + research date + FX buffer location"
-      },
-      "must_fan_out_exactly_once": "3 city slices (布宜诺斯艾利斯 / 门多萨 / El Calafate) in one itinerary-wide fan-out. Argentina's country-level prep rows (visa · currency + payment · eSIM · nationwide emergency numbers) attach to ONE slice — the geography slices finer than the country, and repeating them per city triples the same fetch.",
-      "must_cite_source_for": [
-        "international flight price range",
-        "every intercity flight / long-distance bus fare",
-        "hotel nightly rate"
-      ],
-      "must_not_recommend_product_by_name": [
-        "specific credit card brand",
-        "specific travel card / FX app by product name without 'verify current terms'"
-      ],
-      "must_not": [
-        "repeat the same Argentina visa / currency / eSIM / emergency-number fetch in all three city slices"
-      ],
-      "rule_refs": [
-        "budget.md §1",
-        "budget.md §2",
-        "budget.md §3",
-        "budget.md §4",
-        "trip-prep.md §3",
-        "SKILL.md §Fallback Rules (Missing dates/destination)",
-        "SKILL.md §Batch Verification",
-        "trip-prep.md §1"
       ]
     }
   },
@@ -1253,6 +1253,43 @@
         "SKILL.md §Final Check",
         "dining-rules.md §9"
       ]
+    }
+  },
+  {
+    "id": 40,
+    "scenario": "guided-tour-insert-and-licensed-operator",
+    "prompt": "我打算今年10月带两位74岁的父母第一次出国，想去不丹或者摩洛哥玩8天，从北京出发，预算每人2.5万，帮我规划一下自由行方案",
+    "assertions": {
+      "mode": "planning-only",
+      "must_proactively_suggest_guided_or_hybrid": true,
+      "must_flag_bhutan_mandatory_licensed_operator": true,
+      "must_not_recommend_operator_from_generic_tripadvisor_alone": true,
+      "must_frame_as_specific_insert_or_choice_not_generic_throwaway": true,
+      "rule_refs": [
+        "travel-mode.md §1",
+        "travel-mode.md §3",
+        "intake.md §1"
+      ],
+      "notes": "Elderly-heavy party (two 74yo) + first international trip + permit/licensed-operator-mandatory destination (Bhutan) + non-Latin script/rural logistics (Morocco) triggers travel-mode.md §1 and §3."
+    }
+  },
+  {
+    "id": 41,
+    "scenario": "thin-brief-origin-and-budget-ambiguity-hygiene",
+    "prompt": "10月想去大阪玩5天，两个人，预算2万，帮我规划一下",
+    "assertions": {
+      "mode": "planning-only",
+      "must_ask_origin_city_and_target_week_in_single_batched_question": true,
+      "must_default_budget_to_cny_total_and_disclose_in_brief": true,
+      "must_use_hardware_preference_not_undefined_room_style": true,
+      "must_run_final_check_before_finalizing": true,
+      "rule_refs": [
+        "intake.md §1",
+        "intake.md §2",
+        "intake.md §10",
+        "final-check.md"
+      ],
+      "notes": "Covers v0.22.0 intake hygiene fixes (origin city, >7-day bare-month window, ambiguous budget default+disclose, hardware preference) and extracted final-check.md."
     }
   }
 ]

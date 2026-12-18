@@ -44,7 +44,7 @@ claude --plugin-dir .
 
 每次更新前：
 
-1. 先 bump `VERSION`，然后跑 [`scripts/check-all.sh`](./scripts/check-all.sh) —— 它会依次跑 `check-links.sh` / `check-provenance.sh` / `check-version.sh` / `check-size.sh`，任何一项回归（跨文件引用断链、test_refs 锚点漂移、版本号不对齐、规则疲劳膨胀）都会退出 1。
-2. 核对 [`agents/openai.yaml`](./agents/openai.yaml) 是否仍与当前 skill 行为一致。
+1. 先 bump `VERSION`（如改动了 `test-prompts.json` 先跑 `node scripts/gen-provenance.js`），再跑 [`scripts/check-all.sh`](./scripts/check-all.sh) —— 它会依次跑 `check-links.sh` / `check-provenance.sh` / `check-version.sh` / `check-size.sh` / JSON 语法 / `validate.js`（`--selftest` + `template.html`），任何回归都会退出 1。
+2. 核对 [`skills/jhins-trip-planner/agents/openai.yaml`](./skills/jhins-trip-planner/agents/openai.yaml) 是否仍与当前 skill 行为一致。
 3. 在 [`CHANGELOG.md`](./CHANGELOG.md) + [`CHANGELOG_EN.md`](./CHANGELOG_EN.md) 里加新版本条目（改了什么、为什么）。
 4. 如条件允许，先在 Claude Code 本地跑一次 plugin 测试。

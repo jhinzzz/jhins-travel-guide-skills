@@ -27,16 +27,16 @@ This rule names the *fields*, not the storage mechanism: in a harness with no pe
 
 ## 1. Core Inputs and Order
 
-Ask for missing trip inputs in this order: travel dates · destination · party size and companions · trip purpose / theme · pace preference · chronic medication (if relevant) · food preferences · budget · preferred transport mode.
+Ask for missing trip inputs in this order: travel dates · destination · departure city / origin airport · party size and companions · trip purpose / theme · pace preference · chronic medication (if relevant) · food preferences · budget · preferred transport mode.
 
 Four steps, in order — the goal is a confirmed brief in **one or two turns**, not an interview:
 
 1. **Extract** everything the conversation already states. Never ask for something the user has said.
-2. **Fill** every still-unstated parameter with an explicit default — pace, theme, food preferences (§2), plus daily start/end times. Do **not** ask for these.
-3. **Ask once, batched.** Only the items that genuinely change the plan go into a *single* structured question (`AskUserQuestion` where the harness offers it): the minimum-viable-brief fields that are still missing (§2), transport preference and hotel room style (§10) when they are unstated and in scope, plus any capture the Capture Relevance Rule fires (self-drive triad, child bands, accessibility, medication). If more than four apply, ask the top four by risk — legal/safety > scheduling > preference — and defer the rest to mid-flight checkpoints.
+2. **Fill** every still-unstated parameter with an explicit default — pace, theme, food preferences (§2), plus daily start/end times. For ambiguous budget phrasing (e.g., "预算2万" without currency or total-vs-per-person), default to the user's language currency and **total trip budget** and disclose it in step 4 — ask in step 3 only when the ambiguity flips trip feasibility (e.g., luxury vs tight). Do **not** ask for defaulted items.
+3. **Ask once, batched.** Only the items that genuinely change the plan go into a *single* structured question (`AskUserQuestion` where the harness offers it): the minimum-viable-brief fields that are still missing (§2), departure city (if not recalled via §0 and transport is in scope), transport preference and hotel hardware preference (§10) when they are unstated and in scope, plus any capture the Capture Relevance Rule fires (self-drive triad, child bands, accessibility, medication). If more than four apply, ask the top four by risk — legal/safety > scheduling > preference — and defer the rest to mid-flight checkpoints.
 4. **Read back a one-screen brief** listing every assumed default alongside the confirmed inputs, and wait for the user's go-ahead before detailed planning.
 
-If all four minimum-viable-brief fields are already present, step 3 drops to whatever still must not be defaulted silently — usually just transport preference, and room style if a hotel is in scope. If nothing is left, ask **nothing** and go straight to the brief.
+If all four minimum-viable-brief fields are already present, step 3 drops to whatever still must not be defaulted silently — usually departure city (if missing), transport preference, and hotel hardware preference if hotels are in scope. If nothing is left, ask **nothing** and go straight to the brief.
 
 If the user's message implies destination inspiration ("有什么建议", "where should I go"), offer 2–3 brief destination ideas based on season + stated constraints **before** proceeding with the intake order.
 
@@ -45,9 +45,9 @@ If the user's message implies destination inspiration ("有什么建议", "where
 The brief is **usable** — i.e., detailed planning can begin — once **all four** of these are present:
 
 - **Destination** (specific city or region)
-- **Dates** (or a window with ≤7-day uncertainty)
+- **Dates** (or a window with ≤7-day uncertainty; a bare month + duration like "10月玩5天" exceeds 7 days — ask for the target week in §1 step 3 or stay in scaffold mode rather than inventing exact dates)
 - **Party size** (and companion composition if it affects room type / transport class)
-- **Budget** (or an explicit "flexible" signal)
+- **Budget** (or an explicit "flexible" signal; ambiguous currency/total-vs-per-person defaults per §1 step 2 and is stated in the read-back brief)
 
 If any one of the four is missing, stay in scaffold mode per the Fallback Rules in SKILL.md. Do **not** block on pace / theme / food preferences — these have sensible defaults:
 
@@ -81,9 +81,9 @@ Any one of these **overrides** the nominal pace. `leisurely` + sunrise-hike is a
 
 Ask the user to pick one of three:
 
-- **tight** — 4–6 activities/day, minimize downtime, walk-ready all day.
-- **balanced** — 2–3 anchor activities/day with flex time.
-- **leisurely** — 1–2 anchors/day, long meals, hotel/cafe downtime.
+- **tight** — 1 lead anchor + 3–5 secondary stops (4–6 total stops/day), minimize downtime, walk-ready all day.
+- **balanced** — 1 lead anchor + 1–2 secondary stops (2–3 total stops/day) with flex time.
+- **leisurely** — 1 lead anchor + at most 1 light secondary stop (1–2 total stops/day), long meals, hotel/cafe downtime.
 
 Pace directly affects daily card density, buffer times, and whether lunch/dinner picks can be in different districts.
 
@@ -153,8 +153,8 @@ All three bind the recommendation per [dining-rules.md](dining-rules.md) §5 —
 
 When the user uses "or" between two cuisines ("izakaya or sashimi"), capture both and plan to offer two main-line candidates, not a merged pick.
 
-## 10. Hotel Room Style and Transport Preference
+## 10. Hotel Hardware and Transport Preference
 
-- If hotel suggestions are needed and room style is missing, fold the question into §1 step 3's single batched question rather than asking it on its own turn.
-- If hotel suggestions are in scope, capture **hardware preference** once: `modern-hardware-preferred` / `heritage-OK` / `no-preference`. Ask only when relevant (per the Capture Relevance Rule at the top of this file). This bends hotel *ranking weight* per [hotel-selection.md](hotel-selection.md) §Hardware Weighting — it does **not** change what is disclosed on the card.
+- **Hotel scope in `planning-only`**: treat hotels as in scope when the user asks for hotels explicitly **or** requests a full multi-day trip plan; skip hotel captures for day trips, dining-only, or transport-only requests.
+- When hotels are in scope, capture **hardware preference** once (`modern-hardware-preferred` / `heritage-OK` / `no-preference`), folded into §1 step 3's single batched question rather than on its own turn. Ask only when relevant (per the Capture Relevance Rule). This bends hotel *ranking weight* per [hotel-selection.md](hotel-selection.md) §Hardware Weighting — it does **not** change what is disclosed on the card.
 - If the user has not mentioned transport preferences, ask — folded into §1 step 3's single batched question, not on its own turn: "Do you have a preferred transport mode for getting there and back (flight, high-speed rail, rental car, etc.)?" Never default a transport mode silently; SKILL.md §Confirmation Checkpoints makes choosing one on the user's behalf a stop-and-ask.

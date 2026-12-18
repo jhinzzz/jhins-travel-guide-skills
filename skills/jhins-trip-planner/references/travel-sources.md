@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Define the canonical set of travel information sources used for research, cross-referencing, and evidence verification. Every recommendation (itinerary, hotel, transport, dining, specialty) must be traceable to at least one source listed here.
+Define the canonical set of travel information sources used for research, cross-referencing, and evidence verification. Every Local Knowledge claim (Tier A / Tier B per [knowledge-layers.md](knowledge-layers.md) §3) must be traceable to an appropriate source here or an official destination authority; Tier C Reasoning Layer context requires no platform citation.
 
 ## Evidence Principle
 
@@ -178,7 +178,7 @@ Always include the research date — travel data changes frequently.
 
 ## Non-Goals
 
-- Do not treat any single platform as the sole authority — always cross-reference.
+- Match cross-referencing depth to claim tier per [knowledge-layers.md](knowledge-layers.md) §3: require ≥2 independent sources for Tier A decisions (restaurant status, capacity-capped tickets, visa/entry, round-trip transport, hotel deep-verify, signature specialties), while 1 authoritative source + date suffices for Tier B facts and hotel Phase 1 scouting.
 - Do not cite sources you did not actually consult — if the data is from general knowledge, state that explicitly and mark as approximate.
 - Do not use outdated data without flagging the age — if the research date is more than 3 months old, note it.
 - Do not recommend platforms for tasks they are weak at (e.g., do not use Lonely Planet for real-time pricing).

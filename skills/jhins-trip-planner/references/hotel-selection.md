@@ -11,7 +11,7 @@ Recommend hotels that are actually usable for the trip, not just popular on pape
 - Budget
 - Trip purpose
 - Party size
-- Room style if needed
+- Hardware preference if captured (`modern-hardware-preferred` / `heritage-OK` / `no-preference`)
 
 ## Evidence Standard
 

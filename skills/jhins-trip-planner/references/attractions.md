@@ -45,7 +45,7 @@ Trigger: any attraction with a fixed slot, a weekly rest day, a last-admission c
 A day has **one lead anchor** — the thing the day is built around (the capacity-capped museum, the day-trip, the timed activity). Secondary stops fill in around it.
 
 - Do not stack **two heavy timed anchors** in one day — two fixed-slot, far-apart, high-queue sites compete and the day breaks. Split them across days.
-- Daily attraction density must match the intake pace ([intake.md](intake.md) §4): `tight` 4–6 stops, `balanced` 2–3 anchors, `leisurely` 1–2. A density that exceeds the chosen pace is a confirmation checkpoint per SKILL.md (e.g. 6 anchors on `leisurely`).
+- Daily stop density must match the intake pace ([intake.md](intake.md) §4): 1 lead anchor + secondary stops totaling `tight` 4–6, `balanced` 2–3, `leisurely` 1–2 stops/day. A density that exceeds the chosen pace is a confirmation checkpoint per SKILL.md (e.g., 6 stops on `leisurely`).
 - Buffer between attraction stops follows the SKILL.md Core Workflow buffer tiers (nearby / cross-district / with-luggage). A timed slot tightens the buffer requirement — arrive early enough to clear security/queue before the slot lapses.
 
 Trigger: any multi-attraction day.

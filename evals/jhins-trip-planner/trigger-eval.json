@@ -1,0 +1,82 @@
+[
+  {
+    "query": "五一假期想带爸妈去京都和大阪玩6天，从上海出发，预算每人1万左右，帮我规划一下行程和酒店",
+    "should_trigger": true
+  },
+  {
+    "query": "我有一堆去年去北海道存的碎片笔记和餐厅收藏，帮我整理成一份能发给朋友看的 HTML 旅行攻略页面",
+    "should_trigger": true
+  },
+  {
+    "query": "下个月打算自驾冰岛环岛8天，2个人，预算灵活，需要交通、租车路线书、住宿和天气避坑建议",
+    "should_trigger": true
+  },
+  {
+    "query": "Can you plan a 5-day family trip to Rome in August with a 4-year-old? Looking for kid-friendly pacing, hotels with AC, and verified restaurants near our daily stops.",
+    "should_trigger": true
+  },
+  {
+    "query": "我下周去成都出差顺便多待两天，想买点靠谱的本地特产手信带回深圳送同事，顺便推荐两顿地道川菜",
+    "should_trigger": true
+  },
+  {
+    "query": "Refurbish this existing itinerary HTML page for our Taipei trip without dropping any of our booked hotels or notes, and add missing return transport and budget breakdown.",
+    "should_trigger": true
+  },
+  {
+    "query": "十月国庆想找个国内不那么挤的海岛或者山城放空4天，从广州出发，有什么目的地推荐？",
+    "should_trigger": true
+  },
+  {
+    "query": "We're planning a 10-day Japan trip during Golden Week — help us pick between Shinkansen and domestic flights, warn us about closure calendars, and estimate total budget.",
+    "should_trigger": true
+  },
+  {
+    "query": "带6岁小孩和72岁老人第一次出国，想去新加坡5天，帮我看下航班、无障碍和温泉/玩水安全注意事项",
+    "should_trigger": true
+  },
+  {
+    "query": "My friend recommended Park Hyatt Tokyo and Sukiyabashi Jiro for our November trip — can you check if they're actually open, fresh, and feasible for our budget?",
+    "should_trigger": true
+  },
+  {
+    "query": "帮我用 Excel 做一个下季度的产品研发排期 planner，按双周 sprint 拆解里程碑和负责人",
+    "should_trigger": false
+  },
+  {
+    "query": "Can you build a weekly meal prep planner for a 2,000 kcal high-protein diet with a grocery list?",
+    "should_trigger": false
+  },
+  {
+    "query": "我想复习托福，距离考试还有6周，帮我做一份每天2小时的学习计划表",
+    "should_trigger": false
+  },
+  {
+    "query": "Write a Node.js Express endpoint that proxies flight search queries to the Amadeus API and caches responses in Redis.",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我把这段英文的日本京都历史文化介绍翻译成地道中文，用作纪录片旁白",
+    "should_trigger": false
+  },
+  {
+    "query": "Fix the CSS flexbox overflow bug on my hotel-booking React component's mobile checkout drawer.",
+    "should_trigger": false
+  },
+  {
+    "query": "Compare the GDP growth and tourism share of Japan, Thailand, and Spain from 2019 to 2025 for my economics paper.",
+    "should_trigger": false
+  },
+  {
+    "query": "帮我写一封英文邮件给酒店前台投诉昨晚房间空调太吵，要求退一晚房费",
+    "should_trigger": false
+  },
+  {
+    "query": "Design a PostgreSQL schema for a multi-tenant travel agency SaaS storing bookings, invoices, and agent commissions.",
+    "should_trigger": false
+  },
+  {
+    "query": "介绍一下中国公民申请申根签证的法理依据和《申根协定》的历史演变",
+    "should_trigger": false
+  }
+]

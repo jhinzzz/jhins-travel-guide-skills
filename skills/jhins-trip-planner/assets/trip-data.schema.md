@@ -114,7 +114,7 @@ const trip = {
 
 ## Coordinates
 
-- `trip` carries **WGS-84 only**. Amap and Tencent return GCJ-02; convert before writing, or the point lands a few hundred metres off on OSM tiles. `node validate.js --gcj02-to-wgs84 <lat> <lng>` does the conversion.
+- `trip` carries **WGS-84 only**. Amap and Tencent return GCJ-02; convert before writing, or the point lands a few hundred metres off on OSM tiles. `node <skill-dir>/assets/validate.js --gcj02-to-wgs84 <lat> <lng>` does the conversion.
 - Two distinct places may not share a coordinate. A collision means one of them was never actually looked up.
 - Every coordinate must fall inside `destination.bbox` when one is given.
 
@@ -122,6 +122,7 @@ const trip = {
 
 Any object carrying a `range` or `amount` — every price, fare, and rate — carries `source` and `date` alongside it. Same for `rating` (`platform` + `date`) and `operatingStatus` (`source` + `checkedOn`). This is [SKILL.md](../SKILL.md) §Data Traceability in structural form: a number with no source is the failure this whole skill exists to prevent, and it is the one failure a validator can catch mechanically.
 
-## Validation
+## Rendering and Validation
 
-`node validate.js <trip.json | page.html>` — reads the object (from the file directly, or from the `<script id="trip-data">` block in an HTML deliverable) and reports what is missing. Exit 0 clean or warnings only, exit 1 on any error. `node validate.js --selftest` checks the validator itself.
+- **Template**: copy [template.html](template.html) and replace the `<script id="trip-data" type="application/json">` payload with the validated `trip` object to produce a responsive single-file HTML guide with Leaflet map and interactive `backups[]` switcher.
+- **Validation**: `node <skill-dir>/assets/validate.js <trip.json | page.html>` — reads the object (from the file directly, or from the `<script id="trip-data">` block in an HTML deliverable) and reports what is missing (where `<skill-dir>` is the directory containing `SKILL.md`, e.g., `${CLAUDE_PLUGIN_ROOT}/skills/jhins-trip-planner`). Exit 0 clean or warnings only, exit 1 on any error. `node <skill-dir>/assets/validate.js --selftest` checks the validator itself.

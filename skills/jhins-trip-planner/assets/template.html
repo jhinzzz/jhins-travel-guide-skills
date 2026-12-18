@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trip Guide</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script id="trip-data" type="application/json">
+{
+  "title": "Sample 2-Day Kyoto Guide (Replace with Validated Trip Data)",
+  "startDate": "2030-05-01",
+  "endDate": "2030-05-02",
+  "mode": "guide-redesign",
+  "language": "en",
+  "destination": {
+    "name": "Kyoto (京都)",
+    "bbox": [34.8, 135.6, 35.2, 135.9]
+  },
+  "theme": ["history & culture", "food & shopping"],
+  "pace": "balanced",
+  "party": {
+    "adults": 2,
+    "children": [],
+    "accessibility": [],
+    "medication": []
+  },
+  "assumptions": [
+    "Sample template payload — replace all entries with live-verified data before sharing.",
+    "pace=balanced"
+  ],
+  "weather": {
+    "seasonalAverages": "May highs ~24°C, lows ~13°C, light occasional rain",
+    "climateShiftDisclaimer": "Historical averages under-predict extremes — re-check the forecast and any destination-specific advisory (heat / typhoon / AQI / marine) 1–2 weeks before departure.",
+    "advisories": []
+  },
+  "tripPrep": {
+    "visa": "Verify passport-specific visa exemption on MOFA Japan",
+    "transitVisa": "Not applicable (direct flight)",
+    "payment": "IC card (Suica/ICOCA) + Visa/Mastercard; carry ¥5,000–10,000/day cash for small shops",
+    "sim": "Japan eSIM pre-installed before departure",
+    "insurance": "Comprehensive medical + cancellation coverage recommended",
+    "etiquette": [
+      "Temples & tatami rooms → remove shoes at entrance (玄関)",
+      "Gion private alleys → no photography where signs prohibit it"
+    ],
+    "festivalOverlap": "Early May overlaps Japan Golden Week — book rail and dining early"
+  },
+  "transport": [
+    {
+      "leg": "outbound",
+      "modeAndRoute": "Shinkansen Nozomi: Tokyo Station → Kyoto Station",
+      "bookingWindow": "Up to 1 month ahead (book on release day for Golden Week)",
+      "bookingChannel": "SmartEX / JR Tokai official site",
+      "schedule": "Every 10–15 min (~2h10m)",
+      "seatClassAndPrice": {
+        "range": "¥13,970–¥14,570",
+        "currency": "JPY",
+        "source": "JR Tokai / SmartEX (sample)",
+        "date": "2030-04-01"
+      },
+      "recommendedArrival": "30–45 min before departure",
+      "hardCutoff": "15 min before departure",
+      "transferDetails": "Subway Karasuma Line from Kyoto Station to hotel (10 min)",
+      "backupOption": "Next Hikari departure (~20–30 min later)"
+    },
+    {
+      "leg": "return",
+      "modeAndRoute": "Shinkansen Nozomi: Kyoto Station → Tokyo Station",
+      "bookingWindow": "Up to 1 month ahead",
+      "bookingChannel": "SmartEX / JR Tokai official site",
+      "schedule": "Every 10–15 min (~2h10m)",
+      "seatClassAndPrice": {
+        "range": "¥13,970–¥14,570",
+        "currency": "JPY",
+        "source": "JR Tokai / SmartEX (sample)",
+        "date": "2030-04-01"
+      },
+      "recommendedArrival": "45 min before departure (Golden Week)",
+      "hardCutoff": "15 min before departure",
+      "transferDetails": "Check out by 11:00, store luggage at front desk or Kyoto Station coin locker",
+      "backupOption": "Reserve flexible SmartEX fare to switch trains if delayed"
+    }
+  ],
+  "hotels": [
+    {
+      "nameAndTier": "Sample Kyoto Central Hotel — recommended",
+      "area": "Karasuma / Shijo",
+      "transit": "6 min by subway to Kyoto Station",
+      "rate": {
+        "range": "¥18,000–¥26,000/night",
+        "currency": "JPY",
+        "roomType": "Standard Twin",
+        "source": "Booking.com + Trip.com (sample)",
+        "date": "2030-04-01"
+      },
+      "budgetFit": "within",
+      "whyThisTier": "Central transit access with recent renovation.",
+      "verdict": "first pick",
+      "hardware": {
+        "basis": "Renovated 2022 (Booking.com, 2030-04-01)",
+        "cautionChip": ""
+      },
+      "checkInOut": "Check-in 15:00 · Check-out 11:00",
+      "luggageStorage": "Free front-desk luggage storage pre-check-in and post-check-out",
+      "coord": { "lat": 35.0037, "lng": 135.7595 }
+    }
+  ],
+  "days": [
+    {
+      "date": "2030-05-01",
+      "weekday": "Wednesday",
+      "archetype": "city",
+      "leadAnchor": "Kiyomizu-dera Temple",
+      "slots": [
+        {
+          "period": "Morning",
+          "name": "Kiyomizu-dera & Ninenzaka Walk",
+          "time": "08:30–11:30",
+          "coord": { "lat": 34.99486, "lng": 135.78505 },
+          "buffer": "nearby 15–20 min"
+        },
+        {
+          "period": "Afternoon",
+          "name": "Yasaka Shrine & Gion Stroll",
+          "time": "14:00–17:00",
+          "coord": { "lat": 35.00366, "lng": 135.77855 },
+          "buffer": "nearby 15–20 min"
+        }
+      ],
+      "attractions": [
+        {
+          "nameAndCategory": "Kiyomizu-dera — historic temple",
+          "booking": { "leadTime": "None (walk-up)", "channel": "On-site", "status": "uncapped" },
+          "slotOrHours": "06:00–18:00",
+          "lastAdmission": "18:00 (confirm seasonal night illuminations)",
+          "targetDateStatus": "Open daily (official site, 2030-04-01)",
+          "ticketPrice": {
+            "range": "¥500/adult",
+            "currency": "JPY",
+            "source": "kiyomizudera.or.jp (sample)",
+            "date": "2030-04-01"
+          },
+          "accessibilityNotes": "Steep approach slopes; wheelchair route available via main gate",
+          "verdict": "anchor",
+          "coord": { "lat": 34.99492, "lng": 135.78480 }
+        }
+      ],
+      "dining": [
+        {
+          "meal": "Dinner",
+          "name": "Sample Gion Kaiseki",
+          "cuisineCategory": "Kaiseki / Kyoto cuisine",
+          "rating": { "value": "3.62", "platform": "Tabelog", "date": "2030-04-01" },
+          "walkTimeFromAnchor": "7 min from Yasaka Shrine",
+          "pricePerPerson": { "band": "¥8,000–¥12,000", "currency": "JPY" },
+          "operatingStatus": { "verified": true, "checkedOn": "2030-04-01", "source": "Tabelog + Google Maps" },
+          "closedDays": "Tuesdays",
+          "openingHours": "17:30–22:00",
+          "reservationChannel": "TableCheck",
+          "reservationLeadTime": "2 weeks ahead (+1 week for Golden Week)",
+          "isSignature": true,
+          "coord": { "lat": 35.00412, "lng": 135.77510 }
+        }
+      ],
+      "specialties": [
+        {
+          "itemName": "Uji Matcha (宇治抹茶)",
+          "tier": "signature",
+          "whatItIs": "Stone-ground ceremonial green tea from Uji, Kyoto Prefecture",
+          "whereToBuy": "Established tea house near Shijo / Teramachi",
+          "price": { "range": "¥1,200–¥3,500/tin", "currency": "JPY", "source": "Official store (sample)", "date": "2030-04-01" },
+          "transportNotes": "Lightweight, dry, cabin-bag safe",
+          "bestFor": "gift",
+          "sources": ["Lonely Planet", "Mafengwo"],
+          "seasonWindow": "Shincha (first flush) arrives May",
+          "coord": { "lat": 35.00385, "lng": 135.76720 }
+        }
+      ]
+    }
+  ],
+  "budget": {
+    "regionBand": "East Asia (Japan / Korea / Taiwan)",
+    "themeAdjustment": "Food-focused: dining +5%, shopping −5%",
+    "categories": [
+      { "name": "Intra-destination Transport", "amount": 6000, "currency": "JPY" },
+      { "name": "Lodging", "amount": 22000, "currency": "JPY" },
+      { "name": "Dining", "amount": 18000, "currency": "JPY" },
+      { "name": "Attractions", "amount": 4000, "currency": "JPY" },
+      { "name": "Shopping", "amount": 5000, "currency": "JPY" },
+      { "name": "Buffer (10%)", "amount": 6000, "currency": "JPY" }
+    ],
+    "hiddenCosts": [
+      "IC card deposit → ¥500 refundable on physical Suica/ICOCA",
+      "Golden Week lodging surcharge → 1.5–2× normal nightly rates"
+    ],
+    "refundableDecisions": [
+      "Hotel Day 1 refundable — Golden Week schedule flexibility"
+    ],
+    "fx": { "assumedRate": "1 USD = 150 JPY", "rateDate": "2030-04-01", "buffer": "5%" },
+    "statedBudget": "¥70,000 (excl. international flights)",
+    "overagePercent": 0
+  },
+  "safety": {
+    "emergencyNumbers": { "police": "110", "fireAndAmbulance": "119", "note": "Limited English dispatch — keep translation app ready" },
+    "hospital": { "name": "Kyoto City Hospital (京都市立病院)", "address": "1-2 Mibuhigashitakada-cho, Nakagyo Ward, Kyoto", "note": "Verify current ER hours on official site" },
+    "embassy": { "name": "Home-country Consulate in Osaka/Kyoto", "note": "Fetch 24h after-hours emergency line from official consular website before departure" },
+    "insurerClaimPath": { "note": "Call insurer before large hospital expenses; keep itemized receipts and diagnosis note" },
+    "theftLossSteps": [
+      "Step 0: Move to a well-lit public place and breathe.",
+      "Passport lost: file local police report → contact consulate for emergency travel document → notify airline.",
+      "Cards stolen: freeze in issuer app immediately before filing police report."
+    ],
+    "destinationRisks": [
+      "Golden Week crowd bottlenecks → Higashiyama lanes 10:00–16:00 → start Kiyomizu-dera before 08:30 or shift to weekday."
+    ]
+  },
+  "backups": [
+    {
+      "trigger": "rain",
+      "replaces": "Day 1 Afternoon (Yasaka Shrine & Gion Stroll)",
+      "with": { "name": "Kyoto National Museum & Nishiki Covered Arcade", "time": "14:00–17:00" },
+      "note": "Indoor museum + roofed market arcade keep the same district."
+    }
+  ],
+  "reminders": [
+    { "item": "Reserve Shinkansen Nozomi seats on SmartEX", "leadDays": 30, "source": "JR Tokai" },
+    { "item": "Book Gion Kaiseki via TableCheck", "leadDays": 21, "source": "TableCheck" }
+  ],
+  "preTripRecheckBlock": [
+    "3–5 days before departure (Golden Week): reconfirm Gion Kaiseki holiday hours, Shinkansen seat tickets, and Kiyomizu-dera seasonal hours."
+  ],
+  "dataSources": ["JR Tokai / SmartEX", "Booking.com", "Tabelog", "kiyomizudera.or.jp"],
+  "disclaimer": "Template sample data — replace with live-verified research before travel."
+}
+  </script>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --surface: #ffffff;
+      --ink: #18181b;
+      --muted: #52525b;
+      --border: #e4e4e7;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --radius: 12px;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 24px 16px 64px; }
+    header.hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.25; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+    }
+    .chip.accent { background: var(--accent-soft); border-color: #99f6e4; color: var(--accent); font-weight: 600; }
+    .chip.warn { background: var(--warn-soft); border-color: #fde68a; color: var(--warn); font-weight: 600; }
+    nav.toc {
+      display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px;
+      position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    nav.toc a {
+      text-decoration: none; color: var(--muted); font-size: 0.88rem;
+      padding: 4px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface);
+    }
+    nav.toc a:hover { color: var(--accent); border-color: var(--accent); }
+    section { margin-bottom: 28px; scroll-margin-top: 64px; }
+    section > h2 {
+      font-size: 1.2rem; margin: 0 0 12px; padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+    }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1.02rem; }
+    .kv { margin: 4px 0; font-size: 0.92rem; }
+    .kv strong { color: var(--ink); }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+    .callout {
+      padding: 12px 14px; border-radius: 10px; margin: 10px 0; font-size: 0.92rem;
+      border-left: 4px solid var(--warn); background: var(--warn-soft);
+    }
+    .callout.info { border-left-color: var(--accent); background: var(--accent-soft); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: #f4f4f5; font-weight: 600; font-size: 0.84rem; }
+    .table-wrap { overflow-x: auto; }
+    #map { height: 340px; width: 100%; border-radius: var(--radius); border: 1px solid var(--border); }
+    .day-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
+    .day-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 12px; }
+    .slot { padding: 8px 10px; border-left: 3px solid var(--accent); background: var(--bg); border-radius: 0 8px 8px 0; margin-bottom: 8px; }
+    .backup-btn {
+      margin-top: 8px; padding: 5px 10px; border-radius: 8px; border: 1px solid var(--accent);
+      background: var(--surface); color: var(--accent); font-size: 0.84rem; cursor: pointer;
+    }
+    .backup-btn.active { background: var(--accent); color: #fff; }
+    ul.clean { margin: 6px 0 0; padding-left: 18px; }
+    ul.clean li { margin-bottom: 4px; font-size: 0.92rem; }
+    footer { margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--border); font-size: 0.85rem; color: var(--muted); }
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+      nav.toc { position: static; }
+    }
+    @media print {
+      nav.toc, .backup-btn { display: none; }
+      body { background: #fff; }
+      .card, .day-card, header.hero { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap" id="app"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    (function () {
+      const raw = document.getElementById('trip-data');
+      const root = document.getElementById('app');
+      if (!raw) { root.textContent = 'Missing #trip-data block.'; return; }
+      const trip = JSON.parse(raw.textContent);
+      document.title = trip.title || 'Trip Guide';
+
+      const el = (tag, cls, text) => {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined && text !== null) n.textContent = String(text);
+        return n;
+      };
+      const kv = (label, value) => {
+        if (value === undefined || value === null || value === '') return null;
+        const d = el('div', 'kv');
+        d.appendChild(el('strong', '', label + ': '));
+        d.appendChild(document.createTextNode(String(value)));
+        return d;
+      };
+      const addKv = (parent, label, value) => { const n = kv(label, value); if (n) parent.appendChild(n); };
+      const fmtPrice = (p) => {
+        if (!p) return '';
+        if (typeof p === 'string') return p;
+        const parts = [p.range || p.band || p.amount || ''];
+        if (p.currency && !String(parts[0]).includes(p.currency)) parts.push(p.currency);
+        const src = [p.source, p.date].filter(Boolean).join(', ');
+        return parts.filter(Boolean).join(' ') + (src ? ` (${src})` : '');
+      };
+
+      // Hero
+      const hero = el('header', 'hero');
+      hero.appendChild(el('h1', '', trip.title || 'Trip Guide'));
+      const meta = el('div', 'meta-row');
+      if (trip.destination && trip.destination.name) meta.appendChild(el('span', 'chip accent', trip.destination.name));
+      if (trip.startDate && trip.endDate) meta.appendChild(el('span', 'chip', `${trip.startDate} → ${trip.endDate}`));
+      if (trip.pace) meta.appendChild(el('span', 'chip', `Pace: ${trip.pace}`));
+      (trip.theme || []).forEach((t) => meta.appendChild(el('span', 'chip', t)));
+      if (trip.party && trip.party.adults) {
+        const kids = (trip.party.children || []).length;
+        meta.appendChild(el('span', 'chip', `${trip.party.adults} adult(s)` + (kids ? ` · ${kids} child(ren)` : '')));
+      }
+      hero.appendChild(meta);
+      if (trip.assumptions && trip.assumptions.length) {
+        const box = el('div', 'callout info');
+        box.appendChild(el('strong', '', 'Assumptions & Defaults: '));
+        box.appendChild(document.createTextNode(trip.assumptions.join(' · ')));
+        hero.appendChild(box);
+      }
+      root.appendChild(hero);
+
+      // TOC (open anchors, no hidden tabs)
+      const toc = el('nav', 'toc');
+      const sections = [
+        ['prep', 'Trip Prep & Weather'],
+        ['transport', 'Transport'],
+        ['map-sec', 'Map'],
+        ['itinerary', 'Daily Itinerary'],
+        ['hotels', 'Hotels'],
+        ['budget', 'Budget'],
+        ['backups', 'Backups & Reminders'],
+        ['safety', 'Safety & Emergency']
+      ];
+      sections.forEach(([id, label]) => {
+        const a = el('a', '', label);
+        a.href = '#' + id;
+        toc.appendChild(a);
+      });
+      root.appendChild(toc);
+
+      const mkSec = (id, title) => {
+        const s = el('section');
+        s.id = id;
+        s.appendChild(el('h2', '', title));
+        root.appendChild(s);
+        return s;
+      };
+
+      // Trip Prep & Weather
+      const prepSec = mkSec('prep', 'Trip Prep & Weather');
+      const prepGrid = el('div', 'grid');
+      if (trip.weather) {
+        const wc = el('div', 'card');
+        wc.appendChild(el('h3', '', 'Weather'));
+        addKv(wc, 'Forecast', trip.weather.forecast);
+        addKv(wc, 'Seasonal Averages', trip.weather.seasonalAverages);
+        if (trip.weather.climateShiftDisclaimer) {
+          wc.appendChild(el('div', 'callout', trip.weather.climateShiftDisclaimer));
+        }
+        (trip.weather.advisories || []).forEach((a) => wc.appendChild(el('div', 'callout', a)));
+        prepGrid.appendChild(wc);
+      }
+      if (trip.tripPrep) {
+        const pc = el('div', 'card');
+        pc.appendChild(el('h3', '', 'Trip Preparation & Etiquette'));
+        addKv(pc, 'Visa / Permits', trip.tripPrep.visa);
+        addKv(pc, 'Transit Visa', trip.tripPrep.transitVisa);
+        addKv(pc, 'Payment', trip.tripPrep.payment);
+        addKv(pc, 'SIM / Connectivity', trip.tripPrep.sim);
+        addKv(pc, 'Insurance', trip.tripPrep.insurance);
+        addKv(pc, 'Festival Overlap', trip.tripPrep.festivalOverlap);
+        if (trip.tripPrep.etiquette && trip.tripPrep.etiquette.length) {
+          pc.appendChild(el('strong', '', 'Local Etiquette:'));
+          const ul = el('ul', 'clean');
+          trip.tripPrep.etiquette.forEach((e) => ul.appendChild(el('li', '', e)));
+          pc.appendChild(ul);
+        }
+        prepGrid.appendChild(pc);
+      }
+      prepSec.appendChild(prepGrid);
+
+      // Transport
+      const trSec = mkSec('transport', 'Round-Trip Transport');
+      const trGrid = el('div', 'grid');
+      (trip.transport || []).forEach((t) => {
+        const c = el('div', 'card');
+        c.appendChild(el('h3', '', `${(t.leg || '').toUpperCase()} — ${t.modeAndRoute || ''}`));
+        addKv(c, 'Booking Window', t.bookingWindow);
+        addKv(c, 'Channel', t.bookingChannel);
+        addKv(c, 'Schedule', t.schedule);
+        addKv(c, 'Fare', fmtPrice(t.seatClassAndPrice));
+        addKv(c, 'Recommended Arrival', t.recommendedArrival);
+        addKv(c, 'Hard Cutoff', t.hardCutoff);
+        addKv(c, 'Transfer', t.transferDetails);
+        addKv(c, 'Backup', t.backupOption);
+        addKv(c, 'Per-Leg Baggage', t.perLegBaggage);
+        trGrid.appendChild(c);
+      });
+      trSec.appendChild(trGrid);
+
+      // Map (only when verified WGS-84 coordinates exist)
+      const points = [];
+      (trip.days || []).forEach((d, di) => {
+        (d.slots || []).forEach((s) => {
+          if (s.coord && typeof s.coord.lat === 'number' && typeof s.coord.lng === 'number') {
+            points.push({ lat: s.coord.lat, lng: s.coord.lng, label: `Day ${di + 1}: ${s.name}`, day: di });
+          }
+        });
+      });
+      const mapSec = mkSec('map-sec', 'Route Map (WGS-84)');
+      if (points.length && typeof L !== 'undefined') {
+        const mDiv = el('div');
+        mDiv.id = 'map';
+        mapSec.appendChild(mDiv);
+        const palette = ['#0f766e', '#b45309', '#1d4ed8', '#be123c', '#4d7c0f', '#7c2d12'];
+        const map = L.map('map');
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+        const bounds = [];
+        points.forEach((pt) => {
+          const color = palette[pt.day % palette.length];
+          L.circleMarker([pt.lat, pt.lng], { radius: 8, color, fillColor: color, fillOpacity: 0.85 })
+            .bindPopup(pt.label).addTo(map);
+          bounds.push([pt.lat, pt.lng]);
+        });
+        map.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
+      } else {
+        mapSec.appendChild(el('p', 'muted', points.length
+          ? 'Map tiles unavailable offline — coordinates remain embedded in #trip-data.'
+          : 'No verified coordinates in this plan; map omitted.'));
+      }
+
+      // Daily Itinerary
+      const itSec = mkSec('itinerary', 'Daily Itinerary');
+      (trip.days || []).forEach((d, idx) => {
+        const dc = el('div', 'day-card');
+        const dh = el('div', 'day-header');
+        dh.appendChild(el('h3', '', `Day ${idx + 1} · ${d.date || ''} ${d.weekday || ''}`));
+        const badges = el('div', 'meta-row');
+        if (d.archetype) badges.appendChild(el('span', 'chip', d.archetype));
+        if (d.leadAnchor) badges.appendChild(el('span', 'chip accent', `Lead Anchor: ${Array.isArray(d.leadAnchor) ? d.leadAnchor[0] : d.leadAnchor}`));
+        dh.appendChild(badges);
+        dc.appendChild(dh);
+
+        if (d.selfDrive) {
+          const sd = el('div', 'callout info');
+          sd.textContent = `Self-Drive: ${d.selfDrive.distance || ''} · ${d.selfDrive.drivingTime || ''} · Longest leg: ${d.selfDrive.longestSegment || ''} · Route app: ${d.selfDrive.routeBookApp || ''}`;
+          dc.appendChild(sd);
+        }
+
+        (d.slots || []).forEach((s) => {
+          const sl = el('div', 'slot');
+          sl.appendChild(el('strong', '', `${s.period || ''} ${s.time ? `(${s.time})` : ''} — ${s.name || ''}`));
+          if (s.buffer) sl.appendChild(el('div', 'muted', `Buffer: ${s.buffer}`));
+          dc.appendChild(sl);
+        });
+
+        const subGrid = el('div', 'grid');
+        (d.attractions || []).forEach((a) => {
+          const c = el('div', 'card');
+          c.appendChild(el('h3', '', `Attraction · ${a.nameAndCategory || ''}`));
+          if (a.booking) addKv(c, 'Booking', `${a.booking.leadTime || ''} · ${a.booking.channel || ''} (${a.booking.status || ''})`);
+          addKv(c, 'Hours / Last Admission', `${a.slotOrHours || ''} · Last entry: ${a.lastAdmission || ''}`);
+          addKv(c, 'Target-Date Status', a.targetDateStatus);
+          addKv(c, 'Ticket', fmtPrice(a.ticketPrice));
+          addKv(c, 'Accessibility / Kids', a.accessibilityNotes);
+          addKv(c, 'Verdict', a.verdict);
+          subGrid.appendChild(c);
+        });
+
+        (d.dining || []).forEach((v) => {
+          const c = el('div', 'card');
+          c.appendChild(el('h3', '', `${v.meal || 'Dining'} · ${v.name || ''}${v.isSignature ? ' ★' : ''}`));
+          addKv(c, 'Cuisine', v.cuisineCategory);
+          if (v.rating) addKv(c, 'Rating', `${v.rating.platform || ''} ${v.rating.value || ''} (${v.rating.date || ''})`);
+          addKv(c, 'Walk from Anchor', v.walkTimeFromAnchor);
+          addKv(c, 'Per Person', fmtPrice(v.pricePerPerson));
+          if (v.operatingStatus) {
+            addKv(c, 'Operating Status', `${v.operatingStatus.verified ? 'Verified' : 'Unverified'} (${v.operatingStatus.source || ''}, ${v.operatingStatus.checkedOn || ''})${v.operatingStatus.tierQualifier ? ' ' + v.operatingStatus.tierQualifier : ''}`);
+          }
+          addKv(c, 'Hours / Closed', `${v.openingHours || ''} · Closed: ${v.closedDays || 'check'}`);
+          if (v.reservationChannel) addKv(c, 'Reservation', `${v.reservationChannel}${v.reservationLeadTime ? ' · ' + v.reservationLeadTime : ''}`);
+          subGrid.appendChild(c);
+        });
+
+        (d.specialties || []).forEach((sp) => {
+          const c = el('div', 'card');
+          c.appendChild(el('h3', '', `Specialty · ${sp.itemName || ''} [${sp.tier || ''}]`));
+          addKv(c, 'What', sp.whatItIs);
+          addKv(c, 'Where', sp.whereToBuy);
+          addKv(c, 'Price', fmtPrice(sp.price));
+          addKv(c, 'Transport / Customs', sp.transportNotes);
+          addKv(c, 'Best For', sp.bestFor);
+          addKv(c, 'Season', sp.seasonWindow);
+          addKv(c, 'Sources', Array.isArray(sp.sources) ? sp.sources.join(', ') : sp.sources);
+          subGrid.appendChild(c);
+        });
+
+        if (subGrid.children.length) dc.appendChild(subGrid);
+        itSec.appendChild(dc);
+      });
+
+      // Hotels
+      const hSec = mkSec('hotels', 'Hotels');
+      if (trip.hotels && trip.hotels.length) {
+        const tw = el('div', 'table-wrap');
+        const tbl = el('table');
+        const thead = el('thead');
+        const hr = el('tr');
+        ['Hotel & Tier', 'Area & Transit', 'Nightly Rate', 'Hardware', 'Check-in / Luggage', 'Verdict'].forEach((h) => hr.appendChild(el('th', '', h)));
+        thead.appendChild(hr);
+        tbl.appendChild(thead);
+        const tbody = el('tbody');
+        trip.hotels.forEach((h) => {
+          const tr = el('tr');
+          tr.appendChild(el('td', '', `${h.nameAndTier || ''}\n${h.whyThisTier || ''}`));
+          tr.appendChild(el('td', '', `${h.area || ''} · ${h.transit || ''}`));
+          tr.appendChild(el('td', '', `${fmtPrice(h.rate)} (${h.budgetFit || ''})`));
+          const hwTd = el('td');
+          hwTd.textContent = (h.hardware && h.hardware.basis) || '未能核实';
+          if (h.hardware && h.hardware.cautionChip) {
+            hwTd.appendChild(document.createElement('br'));
+            hwTd.appendChild(el('span', 'chip warn', h.hardware.cautionChip));
+          }
+          tr.appendChild(hwTd);
+          tr.appendChild(el('td', '', `${h.checkInOut || ''} · ${h.luggageStorage || ''}`));
+          tr.appendChild(el('td', '', h.verdict || ''));
+          tbody.appendChild(tr);
+        });
+        tbl.appendChild(tbody);
+        tw.appendChild(tbl);
+        hSec.appendChild(tw);
+      } else {
+        hSec.appendChild(el('p', 'muted', 'No hotel shortlist in this plan.'));
+      }
+
+      // Budget
+      const bSec = mkSec('budget', 'Budget Breakdown');
+      if (trip.budget) {
+        const bc = el('div', 'card');
+        addKv(bc, 'Region Band', trip.budget.regionBand);
+        addKv(bc, 'Theme Adjustment', trip.budget.themeAdjustment || 'None');
+        addKv(bc, 'Stated Budget', trip.budget.statedBudget);
+        if (trip.budget.fx) {
+          addKv(bc, 'FX Assumption', `${trip.budget.fx.assumedRate || ''} (as of ${trip.budget.fx.rateDate || ''}, buffer ${trip.budget.fx.buffer || '5%'})`);
+        }
+        if (trip.budget.categories && trip.budget.categories.length) {
+          const tbl = el('table');
+          const thead = el('thead');
+          const hr = el('tr');
+          ['Category', 'Amount'].forEach((h) => hr.appendChild(el('th', '', h)));
+          thead.appendChild(hr);
+          tbl.appendChild(thead);
+          const tbody = el('tbody');
+          trip.budget.categories.forEach((cat) => {
+            const tr = el('tr');
+            tr.appendChild(el('td', '', cat.name || ''));
+            tr.appendChild(el('td', '', `${cat.amount ?? ''} ${cat.currency || ''}`.trim()));
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+          bc.appendChild(tbl);
+        }
+        if (trip.budget.hiddenCosts && trip.budget.hiddenCosts.length) {
+          bc.appendChild(el('h3', '', 'Hidden Costs'));
+          const ul = el('ul', 'clean');
+          trip.budget.hiddenCosts.forEach((x) => ul.appendChild(el('li', '', x)));
+          bc.appendChild(ul);
+        }
+        if (trip.budget.refundableDecisions && trip.budget.refundableDecisions.length) {
+          bc.appendChild(el('h3', '', 'Refundable vs Non-Refundable'));
+          const ul = el('ul', 'clean');
+          trip.budget.refundableDecisions.forEach((x) => ul.appendChild(el('li', '', x)));
+          bc.appendChild(ul);
+        }
+        bSec.appendChild(bc);
+      }
+
+      // Backups, Pre-Trip Recheck & Reminders
+      const bkSec = mkSec('backups', 'Pre-Staged Backups, Recheck & Reminders');
+      if (trip.preTripRecheckBlock) {
+        const items = Array.isArray(trip.preTripRecheckBlock) ? trip.preTripRecheckBlock : [trip.preTripRecheckBlock];
+        items.forEach((line) => bkSec.appendChild(el('div', 'callout', line)));
+      }
+      const bkGrid = el('div', 'grid');
+      if (trip.backups && trip.backups.length) {
+        const c = el('div', 'card');
+        c.appendChild(el('h3', '', 'Pre-Staged Backups'));
+        trip.backups.forEach((b) => {
+          const wrap = el('div', 'slot');
+          wrap.appendChild(el('strong', '', `[${b.trigger}] Replaces: ${b.replaces}`));
+          const preview = el('div', 'muted', `Swap to: ${(b.with && b.with.name) || JSON.stringify(b.with)} ${b.note ? '— ' + b.note : ''}`);
+          preview.style.display = 'none';
+          const btn = el('button', 'backup-btn', 'Preview Backup');
+          btn.type = 'button';
+          btn.addEventListener('click', () => {
+            const open = preview.style.display !== 'none';
+            preview.style.display = open ? 'none' : 'block';
+            btn.classList.toggle('active', !open);
+            btn.textContent = open ? 'Preview Backup' : 'Hide Backup';
+          });
+          wrap.appendChild(document.createElement('br'));
+          wrap.appendChild(btn);
+          wrap.appendChild(preview);
+          c.appendChild(wrap);
+        });
+        bkGrid.appendChild(c);
+      }
+      if (trip.reminders && trip.reminders.length) {
+        const c = el('div', 'card');
+        c.appendChild(el('h3', '', 'Booking & Prep Deadlines'));
+        const startMs = Date.parse(`${trip.startDate}T00:00:00Z`);
+        const ul = el('ul', 'clean');
+        trip.reminders.forEach((r) => {
+          const due = !Number.isNaN(startMs) && typeof r.leadDays === 'number'
+            ? new Date(startMs - r.leadDays * 86400000).toISOString().slice(0, 10)
+            : '';
+          ul.appendChild(el('li', '', `${due ? `[By ${due}] ` : ''}${r.item}${r.source ? ` (${r.source})` : ''}`));
+        });
+        c.appendChild(ul);
+        bkGrid.appendChild(c);
+      }
+      if (bkGrid.children.length) bkSec.appendChild(bkGrid);
+
+      // Safety & Emergency
+      const sSec = mkSec('safety', 'Safety & Emergency');
+      if (trip.safety) {
+        const sg = el('div', 'grid');
+        const c1 = el('div', 'card');
+        c1.appendChild(el('h3', '', 'Contacts, Medical & Consular'));
+        if (trip.safety.emergencyNumbers) {
+          addKv(c1, 'Emergency Numbers', Object.entries(trip.safety.emergencyNumbers).map(([k, v]) => `${k}: ${v}`).join(' · '));
+        }
+        if (trip.safety.hospital) {
+          addKv(c1, 'Hospital', Object.values(trip.safety.hospital).filter(Boolean).join(' — '));
+        }
+        if (trip.safety.embassy) {
+          addKv(c1, 'Embassy / Consulate', Object.values(trip.safety.embassy).filter(Boolean).join(' — '));
+        }
+        if (trip.safety.insurerClaimPath) {
+          addKv(c1, 'Insurance Claim Path', Object.values(trip.safety.insurerClaimPath).filter(Boolean).join(' — '));
+        }
+        addKv(c1, 'Thermal Immersion Safety', trip.safety.thermalImmersion);
+        sg.appendChild(c1);
+
+        const c2 = el('div', 'card');
+        c2.appendChild(el('h3', '', 'Theft / Loss & Destination Risks'));
+        if (trip.safety.theftLossSteps && trip.safety.theftLossSteps.length) {
+          const ol = el('ol', 'clean');
+          trip.safety.theftLossSteps.forEach((st) => ol.appendChild(el('li', '', st)));
+          c2.appendChild(ol);
+        }
+        if (trip.safety.destinationRisks && trip.safety.destinationRisks.length) {
+          c2.appendChild(el('strong', '', 'Destination Risks:'));
+          const ul = el('ul', 'clean');
+          trip.safety.destinationRisks.forEach((r) => ul.appendChild(el('li', '', r)));
+          c2.appendChild(ul);
+        }
+        sg.appendChild(c2);
+        sSec.appendChild(sg);
+      }
+
+      // Footer
+      const ft = el('footer');
+      if (trip.dataSources && trip.dataSources.length) {
+        ft.appendChild(el('div', '', `Sources: ${trip.dataSources.join(' · ')}`));
+      }
+      if (trip.disclaimer) ft.appendChild(el('div', '', trip.disclaimer));
+      root.appendChild(ft);
+    })();
+  </script>
+</body>
+</html>

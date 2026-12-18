@@ -8,6 +8,24 @@
 - `0.x.0` — 新增覆盖面或结构性重构
 - `0.x.y` — 小补丁，不改用户感知的行为
 
+## [0.22.0] — 2026-12-18
+
+全面工程化与上下文效率升级：瘦身常驻负载、修补跨平台安装与规则冲突、补全机械校验器与 HTML 模板、评测解耦与 CI 闭环。
+
+### Added
+- **`skills/jhins-trip-planner/references/final-check.md`** — 将 20 条自足 Final Check 断言从 `SKILL.md` 拆为按需 reference（仅在交付前读取一次），显著降低前序多轮对话的常驻上下文开销。
+- **`skills/jhins-trip-planner/assets/template.html`** — 零依赖、响应式单文件 HTML 模板，直接读取 `<script id="trip-data">` JSON 渲染日程、Leaflet 地图与可切换的 `backups[]` 预置替代，消除正文与数据漂移。
+- **`evals/jhins-trip-planner/`** — 将评测资产从运行时 skill 包剥离至独立目录：排序后的 `test-prompts.json`（新增 Case 40 覆盖 `travel-mode.md`、Case 41 覆盖新 intake 规则与 `final-check.md`，全量 reference 文件覆盖率 100%）、20 条 `trigger-eval.json` 触发精度集、6 条 `smoke-eval.json` 低成本发布冒烟包，以及自动生成的 `provenance.md`。
+- **`scripts/gen-provenance.js`** — 零依赖脚本，从 `test-prompts.json` 确定性生成 `provenance.md`，支持 `--check` 漂移检测。
+- **`.github/workflows/ci.yml`** — GitHub Actions CI，在 push/PR 自动运行 `scripts/check-all.sh`。
+
+### Changed
+- **`SKILL.md` 瘦身与规范化** — 218 行 / 26.3 KB 压至 170 行 / 17.8 KB（-32%）：内联 4 行引用格式使 `travel-sources.md` 退出 `Always` 层；`intake.md` 拆分为 `§§0–4`（Always）与 `§§5–10`（On trigger）；移除越界 `../../` 相对链接；移除泛化触发词 `planner` 并补充负边界与 `compatibility` / `metadata`；合并冗余 `Non-Goals`；修复 `validate.js` 相对路径调用约定（`<skill-dir>/assets/validate.js`）。
+- **规则冲突与 Intake 缺口修复** — `intake.md` 补齐出发城市、模糊预算币种/口径默认披露规则、裸月份 >7 天窗口处理、`planning-only` 酒店范围界定，并将未定义的 `room style` 收敛为 `hardware preference`；统一 `lead anchor` 与每日停靠点术语；修正 `travel-sources.md §Non-Goals` 以与 v0.20 Tier A/B 分档一致；删除 `weather-and-output.md §3` 冗余路由。
+- **Codex 打包修复** — `agents/openai.yaml` 移入 `skills/jhins-trip-planner/agents/openai.yaml`，同步 `default_prompt` 为 v0.19+ defaults-first 采集逻辑。
+- **`assets/validate.js` 校验覆盖升级** — 新增 `budget` 必填与超 15% 告警、`signature` 特产 ≥2 源校验、`operatingStatus.verified === false` 拦截、>90 天研究日期过时告警、安全板块残缺电话号码正则禁令、`days[]` 日期区间校验与 `backups[]` 结构校验（自测扩至 20 项）。
+- **工程门禁增强** — `check-size.sh` 新增字节数与单行长度（≤900 字符）门禁；`check-links.sh` 禁止越出 skill 目录的链接并校验 `agents/openai.yaml`；`check-version.sh` 增检 frontmatter `metadata.version`；`check-provenance.sh` 接入 `gen-provenance.js --check`；`check-all.sh` 纳入 JSON 语法校验、`validate.js --selftest` 与 `template.html` 校验。
+
 ## [0.21.0] — 2026-07-27
 
 HTML 交付物自带结构化数据，改行程不用重新调研。

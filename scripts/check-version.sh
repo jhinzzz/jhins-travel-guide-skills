@@ -37,7 +37,7 @@ report() {
 printf 'Canonical version: %s\n' "$CANONICAL"
 printf '\nChecking:\n'
 
-# SKILL.md files — match "Version: **X.Y.Z**" on any line.
+# SKILL.md files — match both frontmatter metadata.version and "Version: **X.Y.Z**".
 for skill_md in skills/*/SKILL.md; do
   [ -f "$skill_md" ] || continue
   found=$(grep -oE 'Version:[[:space:]]*\*\*[0-9]+\.[0-9]+\.[0-9]+\*\*' "$skill_md" \
@@ -49,6 +49,15 @@ for skill_md in skills/*/SKILL.md; do
     report "$skill_md" "$found (expected $CANONICAL)"
   else
     printf '  %-55s %s\n' "$skill_md" "$(green 'OK')"
+  fi
+
+  fm_ver=$(awk '/^---$/{c++; next} c==1 && /version:/{gsub(/["'\'' ]/, "", $2); print $2; exit}' "$skill_md")
+  if [ -n "$fm_ver" ]; then
+    if [ "$fm_ver" != "$CANONICAL" ]; then
+      report "$skill_md (frontmatter)" "$fm_ver (expected $CANONICAL)"
+    else
+      printf '  %-55s %s\n' "$skill_md (frontmatter)" "$(green 'OK')"
+    fi
   fi
 done
 

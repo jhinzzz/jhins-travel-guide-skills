@@ -152,11 +152,16 @@ extract_rule_refs() {
 
 check_skill() {
   local skill_dir="$1"
-  local json_file="$skill_dir/test-prompts.json"
+  local skill_name
+  skill_name=$(basename "$skill_dir")
+  local json_file="$ROOT/evals/$skill_name/test-prompts.json"
+  if [ ! -f "$json_file" ]; then
+    json_file="$skill_dir/test-prompts.json"
+  fi
 
-  [ -f "$json_file" ] || { printf '\n== %s ==\nno test-prompts.json — skipping\n' "$(basename "$skill_dir")"; return 0; }
+  [ -f "$json_file" ] || { printf '\n== %s ==\nno test-prompts.json — skipping\n' "$skill_name"; return 0; }
 
-  printf '\n== %s ==\n' "$(basename "$skill_dir")"
+  printf '\n== %s ==\n' "$skill_name"
 
   local total=0
   local broken=0
@@ -227,6 +232,14 @@ else
     [ -d "$sd" ] || continue
     check_skill "${sd%/}"
   done
+fi
+
+# Verify auto-generated provenance.md is in sync with test-prompts.json.
+if command -v node >/dev/null 2>&1 && [ -f "$ROOT/scripts/gen-provenance.js" ]; then
+  printf '\n== provenance sync ==\n'
+  if ! node "$ROOT/scripts/gen-provenance.js" --check; then
+    die "provenance.md drifted from test-prompts.json"
+  fi
 fi
 
 errors=$(wc -l < "$ERR_FILE" | tr -d ' ')

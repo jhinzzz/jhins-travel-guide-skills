@@ -44,7 +44,7 @@ Until that approval happens, the working install path is the custom marketplace 
 
 Before publishing an update:
 
-1. Bump `VERSION`, then run [`scripts/check-all.sh`](./scripts/check-all.sh) — this runs `check-links.sh` / `check-provenance.sh` / `check-version.sh` / `check-size.sh` and fails if any of them flag a regression (stale anchors, version drift, rule-fatigue bloat, broken cross-file references).
-2. Verify [`agents/openai.yaml`](./agents/openai.yaml) still matches the current skill behavior.
+1. Bump `VERSION`, regenerate provenance if `test-prompts.json` changed (`node scripts/gen-provenance.js`), then run [`scripts/check-all.sh`](./scripts/check-all.sh) — this runs `check-links.sh` / `check-provenance.sh` / `check-version.sh` / `check-size.sh` / JSON syntax / `validate.js` (`--selftest` + `template.html`) and fails on any regression.
+2. Verify [`skills/jhins-trip-planner/agents/openai.yaml`](./skills/jhins-trip-planner/agents/openai.yaml) still matches the current skill behavior.
 3. Add a [`CHANGELOG.md`](./CHANGELOG.md) + [`CHANGELOG_EN.md`](./CHANGELOG_EN.md) entry for the new version (what changed, why).
 4. Test in Claude Code locally if possible.

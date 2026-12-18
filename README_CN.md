@@ -35,15 +35,18 @@
 - [`skills/jhins-trip-planner/references/safety-and-emergency.md`](./skills/jhins-trip-planner/references/safety-and-emergency.md)：安全与应急规则 — 目的地紧急号码、医疗就近、领事支持、保险理赔路径、失窃/丢失响应、目的地特定风险
 - [`skills/jhins-trip-planner/references/budget.md`](./skills/jhins-trip-planner/references/budget.md)：预算规则 — 按区域 band 分类目占比、隐性成本、refundable 取舍触发、汇率与支付时机
 - [`skills/jhins-trip-planner/references/attractions.md`](./skills/jhins-trip-planner/references/attractions.md)：景点规则 — 预约提前期、容量与分时段入场、最晚入场、季节性闭园、每日锚点密度
+- [`skills/jhins-trip-planner/references/final-check.md`](./skills/jhins-trip-planner/references/final-check.md)：交付前自检清单（20 条自足断言，按需加载一次，减轻常驻上下文负载）
 - [`skills/jhins-trip-planner/assets/trip-data.schema.md`](./skills/jhins-trip-planner/assets/trip-data.schema.md)：HTML 交付物内嵌 `trip` 对象的字段清单
+- [`skills/jhins-trip-planner/assets/template.html`](./skills/jhins-trip-planner/assets/template.html)：零依赖响应式单文件 HTML 壳模板，直接解析 `#trip-data` JSON 渲染卡片、Leaflet 地图与 `backups[]` 预置替代预览
 - [`skills/jhins-trip-planner/assets/validate.js`](./skills/jhins-trip-planner/assets/validate.js)：该对象的零依赖校验器（`node validate.js <trip.json | page.html>`、`--selftest`、`--gcj02-to-wgs84`）
+- [`skills/jhins-trip-planner/agents/openai.yaml`](./skills/jhins-trip-planner/agents/openai.yaml)：内置在 skill 目录内的 OpenAI/Codex 元数据
 - [`skills/jhins-trip-planner/references/deep/`](./skills/jhins-trip-planner/references/deep/)：opt-in 深度 reference（`budget` / `dining-rules` / `intake` / `safety-and-emergency` / `trip-prep` 的表格 + 示例扩展）。LLM 只在主 reference 的 pointer 命中 depth trigger 时才读。
-- [`skills/jhins-trip-planner/references/provenance.md`](./skills/jhins-trip-planner/references/provenance.md)：反向索引 — 每条规则 heading 被 test-prompts.json 的哪些 case 覆盖（元数据：测试覆盖反向索引，非规则参考）
-- [`scripts/check-provenance.sh`](./scripts/check-provenance.sh)：校验 `test-prompts.json` 里每个 `rule_refs` 锚点指向的 heading 真实存在
-- [`scripts/check-version.sh`](./scripts/check-version.sh)：`VERSION` 必须和 `SKILL.md` / `plugin.json` / `marketplace.json` 对齐
-- [`scripts/check-size.sh`](./scripts/check-size.sh)：`SKILL.md` 和 reference 文件必须落在规则疲劳阈值之下
-- [`scripts/check-all.sh`](./scripts/check-all.sh)：聚合脚本 — 一条命令跑上面四个 check
-- [`agents/openai.yaml`](./agents/openai.yaml)：可选的 OpenAI/Codex 元数据
+- [`evals/jhins-trip-planner/`](./evals/jhins-trip-planner/)：与运行时 skill 包解耦的评测目录 — `test-prompts.json`（41 条回归用例）、`trigger-eval.json`（20 条触发精度用例）、`smoke-eval.json`（6 条低成本发布冒烟包）与自动生成的 [`provenance.md`](./evals/jhins-trip-planner/provenance.md)
+- [`scripts/gen-provenance.js`](./scripts/gen-provenance.js)：从 `test-prompts.json` 确定性生成 `evals/*/provenance.md`（支持 `--check` 漂移检测）
+- [`scripts/check-provenance.sh`](./scripts/check-provenance.sh)：校验 `test-prompts.json` 里每个 `rule_refs` 锚点真实存在，并验证 `provenance.md` 未漂移
+- [`scripts/check-version.sh`](./scripts/check-version.sh)：`VERSION` 必须和 `SKILL.md`（正文 + frontmatter）/ `plugin.json` / `marketplace.json` 对齐
+- [`scripts/check-size.sh`](./scripts/check-size.sh)：`SKILL.md` 和 reference 文件必须同时满足行数、字节数与单行长度门禁
+- [`scripts/check-all.sh`](./scripts/check-all.sh)：聚合脚本 — 一条命令跑链接、溯源、版本、体积、JSON 语法与 `validate.js`（`--selftest` + `template.html`），已接入 [`.github/workflows/ci.yml`](./.github/workflows/ci.yml)
 
 ## Claude Code：通过 marketplace 安装
 

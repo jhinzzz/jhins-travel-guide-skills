@@ -15,7 +15,7 @@ The main skill should stay thin. A few hundred lines total in `references/*.md` 
 
 ### 1. Automated testing for `test-prompts.json`
 
-**Current state**: 39 cases with machine-checkable `assertions`, rule_refs verified by `check-provenance.sh` at commit time, but nothing actually runs the prompts through a model and checks the output.
+**Current state**: 41 cases in `evals/jhins-trip-planner/test-prompts.json` with machine-checkable `assertions`, plus a 6-case `smoke-eval.json` and 20-query `trigger-eval.json`. `rule_refs` and `provenance.md` sync are verified by `check-provenance.sh` in CI, and HTML deliverables are deterministically checked by `validate.js` — but no hosted runner executes the full 41-case suite against a live LLM yet.
 
 **What it could look like**: a script (Node / Python, Anthropic SDK) that runs each case, applies two kinds of assertion: `grep-level` (must_contain / must_not_contain_literal) and `judge-level` (must_have_section, rule_refs traced). Ground truth is already structured; the harness just consumes it.
 
@@ -142,7 +142,7 @@ The main skill should stay thin. A few hundred lines total in `references/*.md` 
 
 ### 9. Backfill test coverage for uncovered reference sections
 
-**What**: add machine-checkable cases for `transportation.md` §Booking Window Guidelines / §Recommended Arrival Times / §Multi-Carrier Luggage Conflicts / §Return Trip Planning, `weather-and-output.md` §1 (climate-shift), the `travel-mode.md` §§1–3, the `dining-rules.md` §12 **user-override branch** ("if the user says 'no repeats,' honor it" — case 31 covers the signature-wins path but not the user-overrides-signature path), `attractions.md` §4, and `local-specialties.md` §Parallel Verification. These have no `rule_refs` in any test case — covered by the rules' presence, not by a regression case.
+**What**: add machine-checkable cases for `transportation.md` §Booking Window Guidelines / §Recommended Arrival Times / §Multi-Carrier Luggage Conflicts / §Return Trip Planning, `weather-and-output.md` §1 (climate-shift), the `dining-rules.md` §12 **user-override branch** ("if the user says 'no repeats,' honor it" — case 31 covers the signature-wins path but not the user-overrides-signature path), `attractions.md` §4, and `local-specialties.md` §Parallel Verification. (`travel-mode.md` §§1/3 and `final-check.md` were closed in v0.22.0 via cases 40–41; every reference file now has at least one covering case.)
 
 **Partly closed in v0.20.0**: `attractions.md` §Verification and Fallback and `hotel-selection.md` §Parallel Verification gained case 37 (both were edited by the single-fan-out change, so I5 touch-it-test-it applied). Their headings are now frozen for renaming purposes. `local-specialties.md` §Parallel Verification was edited too but is covered only transitively — case 37 has no specialties in its itinerary, so this one stayed on the list.
 
@@ -166,25 +166,6 @@ The main skill should stay thin. A few hundred lines total in `references/*.md` 
 **Worth doing when**:
 - A release ships ≥4 rule edits and a regression slips through that smaller batches would have isolated (motivates the learning-rate cap).
 - The same rejected edit is proposed twice across sessions (motivates the rejected-edit log — write it the second time, not the first).
-
-### 11. Intake field-coverage gaps exposed by the v0.19.0 dry-run
-
-**Current state**: v0.19.0's defaults-first intake (one batched question → read-back brief) works, but a dry-run on a deliberately thin brief ("10月去大阪玩5天，两个人，预算2万") showed the model having to *infer* four rules that `intake.md` does not state. All four are pre-existing, none introduced by v0.19.0:
-
-- **Departure city has no capture slot.** §1's input order (dates · destination · party · theme · pace · medication · food · budget · transport mode) never names origin city / home airport. It appears only in §0 Traveller Profile Recall, which is for returning users. A first-time conversation has no rule for where the origin question goes — yet no transport recommendation can exist without it. The dry-run bundled it next to transport preference by inference.
-- **Is a hotel "in scope" for a bare "帮我规划…玩5天"?** SKILL.md's Mode-Specific Scope table gives `planning-only` hotels "Direction only if asked." The dry-run read a generic full-trip ask as implicitly wanting hotel direction and spent a question slot on room style; a stricter reading would skip it until the user raises hotels. Both readings are defensible today.
-- **Currency / per-person-vs-total ambiguity has no rule.** "预算2万" carries neither. §2 says budget is an MVB field but not whether an ambiguous one is *asked* (consuming one of the four capped slots) or *defaulted-and-stated*. The dry-run defaulted to CNY-total and disclosed it — reasonable, but unsourced.
-- **"Month known, week unknown" vs the ≤7-day bar.** §2 accepts "a window with ≤7-day uncertainty." A bare "10月" with a known 5-day duration is a ~30-day window; the rule gives the numeric bar but not this shape, so the dry-run extrapolated via the Fallback Rules scaffold-mode clause.
-
-Adjacent wording gap from the same release's review: §10 is titled "Hotel Room Style and Transport Preference" and its first bullet says "room style," but the only hotel field the skill actually defines is **hardware preference** (`modern-hardware-preferred` / `heritage-OK` / `no-preference`). "Room style" is used as if it were a defined capture and never is — which is likely why the dry-run's question conflated the two.
-
-**What it could look like**: one intake-hygiene pass — add departure city to §1's order, pick one reading of hotel scope in `planning-only` and state it, add a one-line rule for the ask-vs-default-and-state boundary on unit/scope ambiguity, name the month-known case under §2's dates bar, and collapse "room style" into "hardware preference" throughout §10. Each is a line or two, and each needs its own test case, or the provenance loop won't hold it.
-
-**Why not now**: v0.19.0 was an efficiency release; these are content rules, and adding five at once contradicts §10's bounded-edit instinct — the intake flow just changed shape and should be exercised on a few real briefs before its field list is rewritten around a single dry-run.
-
-**Worth doing when**:
-- The next release touches `intake.md` for any reason (touch-it-test-it, per §9), OR
-- A second dry-run or real session hits the same inference twice — in particular, a plan built for the wrong origin city or the wrong budget currency, which is the only failure mode here that reaches the user's itinerary rather than just costing a turn.
 
 ---
 

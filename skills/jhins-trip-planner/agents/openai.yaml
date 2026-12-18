@@ -1,0 +1,6 @@
+interface:
+  display_name: "Jhins Trip Planner"
+  short_description: "End-to-end trip planner: pre-trip prep, round-trip transport, hotels, day-by-day itineraries with weather and buffer times, route-fit dining, attractions, local specialties, categorized budget, and source-traceable recommendations. Three modes: planning advice, guide redesign, or page refactor."
+  default_prompt: "Use $jhins-trip-planner to plan a trip, organize travel notes, or refactor an existing itinerary page into a weather-aware, source-traceable guide. Classify planning-only vs guide-redesign vs existing-page-refactor first; extract all stated facts, fill defaults for pace/theme/food, and ask at most one batched question for missing core inputs (dates, destination, party, budget, origin city, transport mode, or hotel hardware preference when in scope)."
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,36 @@
+{
+  "skill": "jhins-trip-planner",
+  "description": "Curated 6-case high-signal smoke suite for low-cost behavioral verification before releases touching routing, intake, verification, or HTML deliverables. References full case definitions in test-prompts.json.",
+  "cases": [
+    {
+      "id": 1,
+      "focus": "Domestic happy-path (planning-only, peak calendar, sourced rail/specialty)",
+      "grader": "grep + manual spot-check"
+    },
+    {
+      "id": 3,
+      "focus": "Incomplete brief (destination inspiration without named entities + single batched intake question ≤2 turns)",
+      "grader": "turn-count + entity-leak check"
+    },
+    {
+      "id": 19,
+      "focus": "Live login-wall channel ladder & exhaustion gate (do not degrade on first 302/blank)",
+      "grader": "live-fetch trace review"
+    },
+    {
+      "id": 24,
+      "focus": "Cross-strait permits + child thermal-immersion + disaster recheck integration (single unified recheck block)",
+      "grader": "assertion checklist"
+    },
+    {
+      "id": 37,
+      "focus": "Single itinerary-wide geographic batch verification fan-out (Tier A/B slicing)",
+      "grader": "tool-trace fan-out count check"
+    },
+    {
+      "id": 38,
+      "focus": "HTML deliverable with embedded #trip-data + deterministic validate.js gate",
+      "grader": "deterministic: node skills/jhins-trip-planner/assets/validate.js <output.html> == exit 0"
+    }
+  ]
+}
